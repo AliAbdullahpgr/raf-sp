@@ -6,7 +6,7 @@ An enterprise-grade, government-deployed asset management and resource intellige
 
 The platform is engineered for the realities of public-sector agriculture: heterogeneous asset classes, multi-department governance, intermittent connectivity, and the need for verifiable, auditable data. It is currently in production and serves as the canonical source for equipment inventory, machinery status, laboratory capacity, human resource allocation, and infrastructure records across the region.
 
-**Production deployment:** https://raf-sp.vercel.app
+**Production deployment:** https://raf-sp-six.vercel.app
 
 ---
 
@@ -174,7 +174,7 @@ Department-specific seeders are available under `scripts/seed-*.ts` for granular
 
 ### 6. Provision the administrator account
 
-Execute `create-admin.sql` against the target database.
+Run `scripts/seed-super-admin.ts` with `SUPER_ADMIN_PASSWORD` set to a strong password. Never commit that password.
 
 ### 7. Run the development server
 
@@ -212,7 +212,7 @@ raf-sp/
 
 ## Credentials and Department Access
 
-Each participating department is provisioned with a dedicated account. The complete credential matrix is documented in `DEPARTMENT_LOGIN_CREDENTIALS.md`. All accounts ship with the default password `ChangeMe123!`, which must be rotated on first login. Production deployments must replace all default credentials before going live.
+Each participating department has its own account. The scripts in `scripts/departmentLogins` create them with the password set in `SEED_PASSWORD`. Change every password after the first login.
 
 ---
 
@@ -253,7 +253,6 @@ npm run start
 ## Documentation
 
 - `SUPABASE_SETUP.md` — database provisioning and connection guidance.
-- `DEPARTMENT_LOGIN_CREDENTIALS.md` — full credential matrix.
 - `prisma/schema.prisma` — authoritative data model.
 - Inline JSDoc and TypeScript annotations across the codebase.
 
