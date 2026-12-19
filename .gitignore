@@ -36,3 +36,7 @@ yarn-error.log*
 next-env.d.ts
 
 /lib/generated/prisma
+
+# Private data
+/backups/
+DEPARTMENT_LOGIN_CREDENTIALS.md

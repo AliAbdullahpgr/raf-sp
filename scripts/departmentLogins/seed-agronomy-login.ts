@@ -1,9 +1,10 @@
 import "dotenv/config";
 import bcrypt from "bcrypt";
+import { seedPassword } from "./seed-password";
 import { prisma } from "../../lib/prisma";
 
 async function seedAgronomyLogin() {
-  const password = await bcrypt.hash("ChangeMe123!", 10);
+  const password = await bcrypt.hash(seedPassword, 10);
 
   await prisma.user.upsert({
     where: { email: "nabeel.ahmad@mnsuam.edu.pk" },
@@ -25,7 +26,6 @@ async function seedAgronomyLogin() {
   console.log("✅ Agronomy Department login seeded");
   console.log("\n📋 Login Credentials:");
   console.log("   Email: nabeel.ahmad@mnsuam.edu.pk");
-  console.log("   Password: ChangeMe123!");
   console.log("   Role: DEPT_HEAD");
   console.log("   Department: Agronomy Department");
 }

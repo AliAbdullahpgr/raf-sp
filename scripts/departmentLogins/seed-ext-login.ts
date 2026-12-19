@@ -1,9 +1,10 @@
 import "dotenv/config";
 import { prisma } from "../../lib/prisma.js";
+import { seedPassword } from "./seed-password";
 import bcrypt from "bcrypt";
 
 async function seedExtLogin() {
-  const password = await bcrypt.hash("ChangeMe123!", 10);
+  const password = await bcrypt.hash(seedPassword, 10);
 //   const department = await prisma.department.findFirst({
 //     where: {
 //       email: "ext@agripunjab.gov.pk",

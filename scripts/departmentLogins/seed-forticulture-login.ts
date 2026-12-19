@@ -1,9 +1,10 @@
 import "dotenv/config";
 import bcrypt from "bcrypt";
+import { seedPassword } from "./seed-password";
 import { prisma } from "../../lib/prisma";
 
 async function seedFloricultureLogin() {
-  const password = await bcrypt.hash("ChangeMe123!", 10);
+  const password = await bcrypt.hash(seedPassword, 10);
 
   await prisma.user.upsert({
     where: {
