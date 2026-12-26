@@ -8,16 +8,17 @@ test/
 # Development files
 .vscode/
 .kiro/
+.claude/
 
 # Documentation
 README.md
 SUPABASE_SETUP.md
+docs/
 
 # Scripts
 scripts/
 
 # Local env files (Vercel uses its own env vars)
-.env.local
-.env.development.local
-.env.test.local
-.env.production.local
+.env
+.env.*
+!.env.example
