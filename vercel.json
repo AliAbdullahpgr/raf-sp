@@ -1,6 +1,7 @@
 {
   "buildCommand": "prisma generate && next build",
   "framework": "nextjs",
+  "ignoreCommand": "PREV=\"$VERCEL_GIT_PREVIOUS_SHA\"; if [ -z \"$PREV\" ] || ! git cat-file -e \"$PREV^{commit}\" 2>/dev/null; then PREV=\"HEAD^\"; fi; if ! git cat-file -e \"$PREV^{commit}\" 2>/dev/null; then exit 1; fi; git diff --quiet \"$PREV\" HEAD -- . ':!*.md' ':!docs/**' ':!screenshots/**' ':!LICENSE' ':!.github/**'; if [ $? -eq 0 ]; then exit 0; else exit 1; fi",
   "installCommand": "npm install",
   "env": {
     "SKIP_ENV_VALIDATION": "true"
