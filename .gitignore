@@ -4,9 +4,17 @@
 /node_modules
 /.pnp
 .pnp.js
+.yarn/cache
+.yarn/unplugged
+.yarn/build-state.yml
+.yarn/install-state.gz
 
 # testing
 /coverage
+/test-results
+/playwright-report
+/blob-report
+/playwright/.cache
 
 # next.js
 /.next/
@@ -14,19 +22,24 @@
 
 # production
 /build
+/dist
 
 # misc
 .DS_Store
+Thumbs.db
 *.pem
 
 # debug
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
+pnpm-debug.log*
+*.log
 
-# local env files
-.env*.local
+# local env files — never commit real secrets
 .env
+.env.*
+!.env.example
 
 # vercel
 .vercel
@@ -37,6 +50,12 @@ next-env.d.ts
 
 /lib/generated/prisma
 
-# Private data
+# private data and local dumps
 /backups/
 DEPARTMENT_LOGIN_CREDENTIALS.md
+
+# local editor / agent settings
+.claude/
+.kiro/
+.vscode/
+.idea/
